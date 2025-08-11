@@ -1,0 +1,59 @@
+﻿
+create database REPAELECTRONIC
+go
+
+CREATE TABLE clientes 
+(
+    ClienteID INT PRIMARY KEY IDENTITY(1,1),  --ident comienza en 1 y aumenta, es automatico
+    Nombre NVARCHAR(100) NOT NULL,    --nvarchar soporta dif caracteres  not null no deja que este vacio
+    CorreoElectronico NVARCHAR(100),
+    Telefono NVARCHAR(20)
+)
+
+CREATE TABLE Equipos 
+(
+    EquipoID INT PRIMARY KEY IDENTITY(100,1),
+    TipoEquipo NVARCHAR(50),
+    Modelo NVARCHAR(50),
+    ClienteID INT NOT NULL,
+    FOREIGN KEY (ClienteID) REFERENCES Clientes(ClienteID)
+)
+
+CREATE TABLE Reparaciones 
+(
+    ReparacionID INT PRIMARY KEY IDENTITY(1,1),
+    EquipoID INT NOT NULL,
+    FechaSolicitud DATE NOT NULL,
+    Estado NVARCHAR(50),
+    FOREIGN KEY (EquipoID) REFERENCES Equipos(EquipoID)
+)
+
+CREATE TABLE DetallesReparacion 
+(
+    DetalleID INT PRIMARY KEY IDENTITY(1,1),
+    ReparacionID INT NOT NULL,
+    Descripcion NVARCHAR(500),
+    FechaInicio DATE,
+    FechaFin DATE,
+    FOREIGN KEY (ReparacionID) REFERENCES Reparaciones(ReparacionID)
+)
+
+CREATE TABLE Tecnicos 
+(
+    TecnicoID INT PRIMARY KEY IDENTITY(1,1),
+    Nombre NVARCHAR(100),
+    Especialidad NVARCHAR(100),
+    CorreoElectronico NVARCHAR(100),
+    Telefono NVARCHAR(20)
+    
+)
+
+CREATE TABLE Asignaciones 
+(
+    AsignacionID INT PRIMARY KEY IDENTITY(1,1),
+    ReparacionID INT NOT NULL,
+    TecnicoID INT NOT NULL,
+    FechaAsignacion DATE,
+    FOREIGN KEY (ReparacionID) REFERENCES Reparaciones(ReparacionID),
+    FOREIGN KEY (TecnicoID) REFERENCES Tecnicos(TecnicoID)
+)
